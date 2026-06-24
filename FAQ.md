@@ -58,3 +58,13 @@ There are plenty of tutorials online on how to activate Developer Mode on your T
 No. The app works perfectly fine with the standard WebOS firmware, which can be updated without any issues. 
 
 In fact, I highly recommend keeping your WebOS firmware up to date, as this also updates the underlying Chromium browser engine, which makes the app run even better.
+
+---
+
+### Why yet another app for WebOS?
+
+There are already good apps out there, like MoonFin, Litefin, or Breezyfin, and perhaps even others. However, I wanted to build my own app that covers our specific personal needs. This includes features like Shared Profiles, saving passwords, changing profile pictures directly on the TV, and more.
+
+I also found it exciting to dive into TV hardware and see how much performance I could squeeze out of it. That is exactly why I chose Svelte 5: its Runes system is extremely efficient, which is clearly noticeable in the latest version of the app. 
+
+The other apps work perfectly fine, too. As is so often the case, it ultimately comes down to personal taste and what kind of user experience you prefer.
