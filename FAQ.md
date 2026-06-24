@@ -1,6 +1,6 @@
 # Frequently Asked Questions (FAQ)
 
-Welcome to the OcenFin FAQ! Here you will find answers to the most common questions regarding the background, development, and technical choices of this project.
+Welcome to the OcenFin FAQ! Here you will find answers to the most common questions.
 
 ---
 
