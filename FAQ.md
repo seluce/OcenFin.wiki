@@ -1,6 +1,6 @@
 # Frequently Asked Questions (FAQ)
 
-Welcome to the OcenFin FAQ! Here you will find answers to the most common questions.
+Welcome to the OcenFin FAQ! Here you will find answers to the most common questions regarding the background, development, and technical choices of this project.
 
 ---
 
@@ -42,3 +42,19 @@ It's actually quite simple. The source code you see on GitHub is exactly the sam
 If I did that, I would basically just be building a clone of an existing app, which is not my goal. 
 
 I try to design OcenFin exactly the way I need it for my own daily use. My goal was never to offer hundreds of toggles and options, but to focus on the core experience. The features that are there should just work intuitively, without the user having to dig through 10 settings first.
+
+---
+
+### How do I install the app?
+
+You can download the app directly as an `.ipk` file from the Releases page and load it onto your TV. You can do this via the command line or, if you prefer a graphical interface, by using the **WebOS Dev Manager**. 
+
+There are plenty of tutorials online on how to activate Developer Mode on your TV, or you can simply ask any AI to explain it to you step-by-step. To ensure the app continues to work after 50 hours, you should download and activate the **"Auto Dev Token Refresh"** app (available via Homebrew or the WebOS Dev Manager) to automatically reset this time restriction.
+
+---
+
+### Do I need to root my TV for this?
+
+No. The app works perfectly fine with the standard WebOS firmware, which can be updated without any issues. 
+
+In fact, I highly recommend keeping your WebOS firmware up to date, as this also updates the underlying Chromium browser engine, which makes the app run even better.
