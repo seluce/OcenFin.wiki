@@ -16,7 +16,7 @@ I have foundational knowledge in HTML, CSS, and some PHP/JavaScript. Choosing Sv
 
 I could have used something else, but I didn't want to. My goal was to create the smallest possible app with a strict focus on TV performance. 
 
-With Svelte, there is no heavy runtime framework shipped to the TV. During the build process, Svelte compiles the code into pure JavaScript, which makes the app not only incredibly lightweight but also extremely fast.
+With Svelte, there is no heavy runtime framework shipped to the TV. During the build process, Svelte compiles the code into pure JavaScript, which makes the app not only incredibly lightweight but also extremely fast. At least, that applies to the components running on Svelte. Files like the fonts needed for ASS rendering are already compressed, but they still take up the majority of the app's storage space.
 
 ---
 
