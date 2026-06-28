@@ -42,6 +42,7 @@ It's actually quite simple. The source code you see on GitHub is exactly the sam
 If I did that, I would basically just be building a clone of an existing app, which is not my goal. 
 
 I try to design OcenFin exactly the way I need it for my own daily use. My goal was never to offer hundreds of toggles and options, but to focus on the core experience. The features that are there should just work intuitively, without the user having to dig through 10 settings first.
+
 I will not be supporting Live TV or music for the time being, as my ability to properly test them myself is limited. For music, I highly recommend Navidrome anyway, which handles it exceptionally well.
 
 ---
