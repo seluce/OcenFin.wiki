@@ -16,7 +16,7 @@ I have foundational knowledge in HTML, CSS, and some PHP/JavaScript. Choosing Sv
 
 I could have used something else, but I didn't want to. My goal was to create the smallest possible app with a strict focus on TV performance. 
 
-With Svelte, there is no heavy runtime framework shipped to the TV. During the build process, Svelte compiles the code into pure JavaScript, which makes the app not only incredibly lightweight but also extremely fast. Zumindest die Komponenten, welche auf svelte laufen. Dateien, wie Schriftartenfür ASS-Renderingen sind bereits komprimiert, brauchen dennoch den meisten Speicherplatz für die App.
+With Svelte, there is no heavy runtime framework shipped to the TV. During the build process, Svelte compiles the code into pure JavaScript, which makes the app not only incredibly lightweight but also extremely fast. At least, that applies to the components running on Svelte. Files like the fonts needed for ASS rendering are already compressed, but they still take up the majority of the app's storage space.
 
 ---
 
@@ -24,7 +24,7 @@ With Svelte, there is no heavy runtime framework shipped to the TV. During the b
 
 Right now, traditional versioning (like v1.0, v2.0) wouldn't make much sense for me. I am constantly implementing new features or trying to improve existing ones under the hood. 
 
-I don't want to rush to version 10.0 in a short time and set false expectations. With the current `YYYY.MM.DD` format, you can immediately tell when a release was built and easily see if you are on the latest version.
+I don't want to rush to version 10.0 in a short time and set false expectations. With the current `YYYYMMDD` format, you can immediately tell when a release was built and easily see if you are on the latest version.
 
 ---
 
