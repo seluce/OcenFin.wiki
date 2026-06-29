@@ -26,7 +26,7 @@ For rendering image-based subtitles like **PGS** and **VobSub**, I rely on `libb
 It allows the TV to display VobSub subtitles directly (Direct Play) without forcing the server to burn them into the video. While WebOS has a few quirks, this is currently the best and most performant way to handle graphic subtitles smoothly.
 
 ### `assjs`
-Handling ASS subtitles (often used in anime and fansubs) was a big decision. Older apps often used `libjass`, which has been abandoned for a long time. Today, other apps try to extract the original fonts from the video file and render them using heavy WebAssembly engines (like `JASSUB`). But WebOS has some broken native features (like the `requestVideoFrameCallback` API), and doing this is super heavy on the TV's processor.
+Handling ASS subtitles (often used in anime and fansubs) was a big decision. The once popular library `libjass` has been abandoned for a long time and sees no further development. Today, other apps try to extract the original fonts from the video file and render them using heavy WebAssembly engines (like `JASSUB`). But WebOS has some broken native features (like the `requestVideoFrameCallback` API), and doing this is super heavy on the TV's processor.
 
 Instead, I use `assjs` as a modern, lightweight alternative. It reads the subtitle commands and builds the layout directly using the TV's native browser engine. To make sure the subtitles still look exactly as intended, I bundled highly compressed `WOFF2` versions of the most common PC fonts directly into the app (they cover both `latin` and `latin-ext`).
 
