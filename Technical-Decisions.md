@@ -30,7 +30,7 @@ Handling ASS subtitles (often used in anime and fansubs) was a big decision. Oth
 
 Instead, I use `assjs`. It reads the subtitle commands and builds the layout directly using the TV's native browser engine. To make sure the subtitles still look exactly as intended, I bundled highly compressed `WOFF2` versions of the most common PC fonts directly into the app (they cover both `latin` and `latin-ext`).
 
-| Original ASS Font | OcenFin Fallback (WOFF2) |
+| Original ASS Font | OcenFin (WOFF2) |
 | :--- | :--- |
 | Arial | **Arimo** |
 | Times New Roman | **Tinos** |
@@ -38,8 +38,9 @@ Instead, I use `assjs`. It reads the subtitle commands and builds the layout dir
 | Tahoma | **Noto Sans** |
 | Verdana | **Noto Sans** |
 | Trebuchet MS | **Noto Sans** |
+| Others | **Fallback** |
 
 If a subtitle uses a completely crazy custom font, the TV simply falls back to its default font. This saves the server from extracting fonts and keeps the playback perfectly smooth.
 
 ### `uqr`
-A tiny library I use to render QR codes (like on the login screen). It creates crisp SVG graphics instead of pixelated images and has zero external dependencies, helping to keep the overall app size small.
+A tiny library I use to render QR codes (to copy log files or to share). It creates crisp SVG graphics instead of pixelated images and has zero external dependencies, helping to keep the overall app size small.
