@@ -35,7 +35,7 @@ To prioritize playback performance and UI responsiveness, we opted for `assjs`. 
 
 To ensure the subtitles still look exactly as intended by the creators, OcenFin comes pre-bundled with highly compressed `WOFF2` versions of the most commonly used PC fonts. These cover both `latin` and `latin-ext` character sets, smoothly handling the vast majority of subtitle styles without any extra processing overhead.
 
-| Original ASS Font | OcenFin Fallback (WOFF2) |
+| Original ASS Font | OcenFin (WOFF2) |
 | :--- | :--- |
 | Arial | **Arimo** |
 | Times New Roman | **Tinos** |
@@ -43,6 +43,7 @@ To ensure the subtitles still look exactly as intended by the creators, OcenFin 
 | Tahoma | **Noto Sans** |
 | Verdana | **Noto Sans** |
 | Trebuchet MS | **Noto Sans** |
+| Others| **Fallback** |
 
 If a subtitle requires a highly specific or exotic font not covered by our bundled set, the TV browser gracefully falls back to its default system font. By taking this streamlined approach, we avoid heavy server-side extraction and client-side rendering bottlenecks. The result is a highly responsive, lightweight playback experience that works reliably on every TV.
 
