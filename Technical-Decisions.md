@@ -14,6 +14,8 @@ Because Svelte compiles everything away, I don't have to ship a huge framework r
 ### Tailwind CSS (Styling)
 Tailwind allows me to write design classes directly into the HTML tags instead of managing huge, separate CSS files. During the build process, Tailwind automatically removes any CSS classes that aren't being used. Together with Svelte, this means the final app contains zero dead code and no legacy styling bloat.
 
+Beyond performance, this setup is perfect for AI-assisted "vibe coding." Because an AI doesn't have to keep track of a complex, growing external CSS architecture, it can confidently apply known utility patterns directly to the HTML. This makes UI iterations extremely reliable and fast.
+
 ---
 
 ## Used Libraries
