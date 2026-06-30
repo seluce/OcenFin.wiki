@@ -24,7 +24,7 @@ With Svelte, there is no heavy runtime framework shipped to the TV. During the b
 
 Right now, traditional versioning (like v1.0, v2.0) wouldn't make much sense for me. I am constantly implementing new features or trying to improve existing ones under the hood.
 
-I don't want to rush to version 10.0 in a short time and set false expectations. With the current `YYYYMMDD` format, you can immediately tell when a release was built and easily see if you are on the latest version.
+I don't want to rush to version 10.0 in a short time and set false expectations. With the current `YYYY.MM.DD` format, you can immediately tell when a release was built and easily see if you are on the latest version.
 
 ---
 
