@@ -24,8 +24,9 @@ Beyond performance, this setup is perfect for AI-assisted "vibe coding." Because
 While WebOS can handle many video streams natively, sometimes it needs a little help. That's where `hls.js` comes in. But here is the trick: I only load it into the TV's memory when it is actually needed for playback (`await import()`). This keeps the app's initial startup time incredibly fast. I also tweaked the buffer settings specifically for TVs (e.g., restricting forward and backward buffers), so it doesn't run out of memory during long movies.
 
 ### `libbitsub`
-For rendering image-based subtitles like **PGS** and **VobSub**, I rely on `libbitsub`. This library is perfectly prepared for the upcoming Jellyfin Server 12.0. 
-It allows the TV to display VobSub subtitles directly (Direct Play) without forcing the server to burn them into the video. While WebOS has a few quirks, this is currently the best and most performant way to handle graphic subtitles smoothly.
+For rendering image-based subtitles like **PGS** and **VobSub**, I rely on `libbitsub`. This library is perfectly prepared for the upcoming Jellyfin Server 12.0. It allows the TV to display VobSub subtitles directly (Direct Play) without forcing the server to burn them into the video. 
+
+While WebOS has a few quirks, this is currently the best and most performant way to handle graphic subtitles smoothly. One of those specific quirks is WebOS's strict memory and WebAssembly (WASM) worker limits. Spinning up multiple WASM workers concurrently (e.g., when quickly switching subtitle tracks) causes the TV to fall back to the main thread, resulting in severe 2-3 second UI freezes. To prevent this, OcenFin handles graphic subtitle renderers strictly sequentially—ensuring the old worker is completely destroyed and garbage-collected before a new one is initialized.
 
 ### `assjs`
 Handling ASS subtitles (often used in anime and fansubs) was a big decision. The once popular library `libjass` has been abandoned for a long time and sees no further development. Today, other apps try to extract the original fonts from the video file and render them using heavy WebAssembly engines (like `JASSUB`). 
