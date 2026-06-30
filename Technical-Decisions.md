@@ -26,9 +26,11 @@ For rendering image-based subtitles like **PGS** and **VobSub**, I rely on `libb
 It allows the TV to display VobSub subtitles directly (Direct Play) without forcing the server to burn them into the video. While WebOS has a few quirks, this is currently the best and most performant way to handle graphic subtitles smoothly.
 
 ### `assjs`
-Handling ASS subtitles (often used in anime and fansubs) was a big decision. The once popular library `libjass` has been abandoned for a long time and sees no further development. Today, other apps try to extract the original fonts from the video file and render them using heavy WebAssembly engines (like `JASSUB`). But WebOS has some broken native features (like the `requestVideoFrameCallback` API), and doing this is super heavy on the TV's processor.
+Handling ASS subtitles (often used in anime and fansubs) was a big decision. The once popular library `libjass` has been abandoned for a long time and sees no further development. Today, other apps try to extract the original fonts from the video file and render them using heavy WebAssembly engines (like `JASSUB`). 
 
-Instead, I use `assjs` as a modern, lightweight alternative. It reads the subtitle commands and builds the layout directly using the TV's native browser engine. To make sure the subtitles still look exactly as intended, I bundled highly compressed `WOFF2` versions of the most common PC fonts directly into the app (they cover both `latin` and `latin-ext`).
+However, this hits a hard technical wall on Smart TVs: JASSUB attempts to read the video pixels directly to determine color spaces. Since the video streams from a cross-origin Jellyfin server, the strict WebOS browser blocks this with a `SecurityError` (Tainted VideoFrame). Bypassing this would require a manual canvas mode and heavy JavaScript loops, which—combined with broken native WebOS features like the `requestVideoFrameCallback` API—would completely destroy the TV's performance.
+
+Instead, I use `assjs` as a modern, lightweight alternative. It doesn't push or read video pixels. It simply reads the subtitle commands and builds the layout directly using the TV's native browser engine. To make sure the subtitles still look exactly as intended, I bundled highly compressed `WOFF2` versions of the most common PC fonts directly into the app (they cover both `latin` and `latin-ext`).
 
 | Original ASS Font | OcenFin (WOFF2) |
 | :--- | :--- |
@@ -41,6 +43,7 @@ Instead, I use `assjs` as a modern, lightweight alternative. It reads the subtit
 | Others | **Fallback** |
 
 If a subtitle uses a completely crazy custom font, the TV simply falls back to its default font. This saves the server from extracting fonts and keeps the playback perfectly smooth.
+
 
 ### `uqr`
 A tiny library I use to render QR codes (to copy log files or to share). It creates crisp SVG graphics instead of pixelated images and has zero external dependencies, helping to keep the overall app size small.
