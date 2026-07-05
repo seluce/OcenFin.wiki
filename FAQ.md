@@ -20,6 +20,12 @@ With Svelte, there is no heavy runtime framework shipped to the TV. During the b
 
 ---
 
+### If it is so lightweight, why is the app still 1.6MB in size?
+
+That is a good and valid question. The actual usable app is only about 400KB, making it extremely lightweight. The bulk of the app's size comes from the bundled fonts, which are already highly compressed (WOFF2). These fonts are necessary for rendering ASS subtitles, customizing subtitle appearances, and styling the general user interface. The Svelte app itself is very compact; it is only dependencies like these fonts that increase the total file size.
+
+---
+
 ### Why is the versioning just a date?
 
 Right now, traditional versioning (like v1.0, v2.0) wouldn't make much sense for me. I am constantly implementing new features or trying to improve existing ones under the hood.
