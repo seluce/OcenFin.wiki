@@ -26,7 +26,6 @@ That is a good and valid question. The actual usable app is only about 400KB, ma
 
 The bulk of the app's size comes from the bundled fonts, which are already highly compressed (WOFF2). These fonts are necessary for rendering ASS subtitles, customizing subtitle appearances, and styling the general user interface. The Svelte app itself is very compact; it is only dependencies like these fonts that increase the total file size.
 
-
 ---
 
 ### Why is the versioning just a date?
@@ -37,12 +36,13 @@ I don't want to rush to version 10.0 in a short time and set false expectations.
 
 ---
 
-### What is the difference between the Legacy and Modern versions?
+### Why is there no "Legacy" version anymore?
 
-It's actually quite simple. The source code you see on GitHub is exactly the same for both. The Svelte base is identical. The difference happens during the build process:
+Through various tests, it became clear that backward compatibility is not that simple. Every older WebOS version behaves differently. While there are WebOS simulators available, they don't allow me to reliably test the actual speed or confirm if the app truly works as intended on real hardware.
 
-* **Legacy:** I specify an older Chromium target version. The compiler then translates the code into older JavaScript syntax that older WebOS TVs can understand.
-* **Modern:** This version has no specific target restrictions and uses the latest, most optimized JavaScript available.
+Because of this, I focus on testing and optimizing the app for the device I actually own: an LG B4 running WebOS 25. On this setup, OcenFin runs exceptionally well. However, on older WebOS versions, the app either runs with severe bugs or fails completely due to outdated browser engines. Therefore, I can no longer support or recommend using the app on older WebOS TVs.
+
+If you own an older LG TV, I highly recommend getting a Google TV or Android TV box. You will get a much smoother, faster experience and access to a wide variety of excellent Jellyfin apps.
 
 ---
 
