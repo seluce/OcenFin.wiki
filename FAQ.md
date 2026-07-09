@@ -36,6 +36,14 @@ I don't want to rush to version 10.0 in a short time and set false expectations.
 
 ---
 
+### Which TVs will be supported long-term?
+
+Currently, the app works well on WebOS 25, meaning TVs from 2023 onwards can use it. 
+
+Long-term, TVs from 2024 and newer are the safest bet. Thanks to LG's webOS Re:New program, devices from 2024 (like my LG B4) will receive several WebOS updates over the next few years. Since I develop and test directly on this TV, I can maintain the app and keep it running smoothly for a long time.
+
+---
+
 ### Why is there no "Legacy" version anymore?
 
 Through various tests, it became clear that backward compatibility is not that simple. Every older WebOS version behaves differently. While there are WebOS simulators available, they don't allow me to reliably test the actual speed or confirm if the app truly works as intended on real hardware.
