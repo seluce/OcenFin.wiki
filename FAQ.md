@@ -87,3 +87,11 @@ There are already good apps out there, like MoonFin, Litefin, or Breezyfin, and 
 I also found it exciting to dive into TV hardware and see how much performance I could squeeze out of it. That is exactly why I chose Svelte 5: its Runes system is extremely efficient, which is clearly noticeable in the latest version of the app.
 
 The other apps work perfectly fine, too. As is so often the case, it ultimately comes down to personal taste and what kind of user experience you prefer.
+
+### How does the Watchlist feature work?
+
+At its core, the Watchlist is just a standard playlist that appears under the name "Watchlist" (or translated into your selected app language). When you add a title to your watchlist, it simply gets collected in this playlist. You can think of it as a big pot where everything is gathered without having to constantly create custom playlists. As an opt-out feature, your latest watchlist entries are also displayed as a dedicated row on the dashboard. 
+
+Titles you have already watched will remain in the playlist itself, but they automatically disappear from the Watchlist row on your dashboard. You can rename the playlist at any time, which simply turns it into a regular playlist. If you then add a new title to your watchlist, a fresh "Watchlist" playlist will automatically be created.
+
+Why use a playlist instead of a custom solution? It's simple. This way, you can easily add a title to the Watchlist playlist from your phone, your computer, or any other official Jellyfin app, and it will immediately show up in your Watchlist on your WebOS device using OcenFin.
