@@ -1,118 +1,26 @@
-# Frequently Asked Questions (FAQ)
+# OcenFin
 
-Welcome to the OcenFin FAQ! Here you will find answers to the most common questions regarding the background, development, and technical choices of this project.
+A custom Jellyfin client for LG TVs running WebOS, built for one thing above all: to feel fast on hardware that isn't.
 
----
-
-### The most important question: Is this project AI-generated?
-
-**Yes, to a very large extent by Claude.**
-
-I have foundational knowledge in HTML, CSS, and some PHP/JavaScript. Choosing Svelte and Tailwind was a conscious decision on my part, and AI—when used correctly—is a great tool to support me in this endeavor. I intend to keep the project alive and maintain important dependencies for as long as I use my WebOS TV (which should be for a long time).
+OcenFin is a personal project. I built it for the way my family and I actually watch things on our own TV, an LG B4, and I test every change on that device before it ships. It isn't trying to be a complete replacement for the official app, and it isn't trying to have every feature — it's trying to have the right ones, and to have them work without getting in your way.
 
 ---
 
-### Why Svelte and Tailwind instead of other existing frameworks?
+## Start here
 
-I could have used something else, but I didn't want to. My goal was to create the smallest possible app with a strict focus on TV performance.
+**[Frequently Asked Questions](https://github.com/seluce/OcenFin/wiki/FAQ)**
+Which TVs are supported, how to install the app, why the version number is a date, how the Watchlist works, why certain features aren't there. If you have a question about using OcenFin, it's most likely answered here.
 
-With Svelte, there is no heavy runtime framework shipped to the TV. During the build process, Svelte compiles the code into pure JavaScript, which makes the app not only incredibly lightweight but also extremely fast. At least, that applies to the components running on Svelte. Files like the fonts needed for ASS rendering are already compressed, but they still take up the majority of the app's storage space.
-
----
-
-### If it is so lightweight, why is the app still 1.6MB in size?
-
-That is a good and valid question. The actual usable app is only about 400KB, making it extremely lightweight. The app would technically work perfectly fine with just those 400KB, but then we wouldn't have the original ASS layout for subtitles.
-
-The bulk of the app's size comes from the bundled fonts, which are already highly compressed (WOFF2). These fonts are necessary for rendering ASS subtitles, customizing subtitle appearances, and styling the general user interface. The Svelte app itself is very compact; it is only dependencies like these fonts that increase the total file size.
+**[Architecture & Technical Decisions](https://github.com/seluce/OcenFin/wiki/Technical-Decisions)**
+Why Svelte and Tailwind, and which libraries do the heavy lifting for video and subtitles — including what broke along the way and how it got fixed. If you're curious why a particular library was chosen over the obvious alternative, that page is for you.
 
 ---
 
-### Why is the versioning just a date?
+## The short version
 
-Right now, traditional versioning (like v1.0, v2.0) wouldn't make much sense for me. I am constantly implementing new features or trying to improve existing ones under the hood.
+- **Requirements:** WebOS 25 or newer, which in practice means LG TVs from 2024 onwards. There is no legacy build.
+- **Installation:** grab the `.ipk` from the [Releases](https://github.com/seluce/OcenFin/releases) page and side-load it in Developer Mode. Step by step in the [FAQ](https://github.com/seluce/OcenFin/wiki/FAQ).
+- **Versioning:** `YYYY.MM.DD`, so you can always see at a glance how current your build is.
+- **Not supported:** Live TV and music. Not out of principle — I just can't test them properly.
 
-I don't want to rush to version 10.0 in a short time and set false expectations. With the current `YYYY.MM.DD` format, you can immediately tell when a release was built and easily see if you are on the latest version.
-
----
-
-### Which TVs will be supported long-term?
-
-OcenFin targets **WebOS 25**. In practice that means TVs from **2024 onwards**: thanks to LG's webOS Re:New program, 2024 devices (like my LG B4) receive several WebOS updates over the next few years, and 2025 models ship with it already.
-
-Since I develop and test directly on that hardware, I can maintain the app and keep it running smoothly for a long time. Anything below WebOS 25 is out of scope — see the next question.
-
----
-
-### Why is there no "Legacy" version anymore?
-
-Through various tests, it became clear that backward compatibility is not that simple. Every older WebOS version behaves differently. While there are WebOS simulators available, they don't allow me to reliably test the actual speed or confirm if the app truly works as intended on real hardware.
-
-Because of this, I focus on testing and optimizing the app for the device I actually own: an LG B4 running WebOS 25. On this setup, OcenFin runs exceptionally well. However, on older WebOS versions, the app either runs with severe bugs or fails completely due to outdated browser engines. Therefore, I can no longer support or recommend using the app on older WebOS TVs.
-
-If you own an older LG TV, I highly recommend getting a Google TV or Android TV box. You will get a much smoother, faster experience and access to a wide variety of excellent Jellyfin apps.
-
----
-
-### Why don't you add features that other WebOS Jellyfin apps already have?
-
-If I did that, I would basically just be building a clone of an existing app, which is not my goal.
-
-I try to design OcenFin exactly the way I need it for my own daily use. My goal was never to offer hundreds of toggles and options, but to focus on the core experience. The features that are there should just work intuitively, without the user having to dig through 10 settings first.
-
-I will not be supporting Live TV or music for the time being, as my ability to properly test them myself is limited. For music, I highly recommend Navidrome anyway, which handles it exceptionally well.
-
----
-
-### Why is there no playback speed control?
-
-Because it doesn't work on this platform. Any playback rate other than 1.0× makes WebOS drop the audio entirely — not quieter, not pitch-shifted, just gone. It was implemented at one point, tested on the TV, and removed again.
-
-This is a general rule for the project: I would rather leave a feature out than ship one that half-works and leaves you wondering whether your TV is broken.
-
----
-
-### Why are some of my subtitles burned into the picture?
-
-It depends on the subtitle type. Text-based subtitles (SRT, VTT, ASS/SSA) are always rendered by the app itself. Image-based ones are the tricky case:
-
-- **PGS** (typical for Blu-ray rips) is rendered directly on the TV, so the video stream stays untouched.
-- **VobSub/DVD** currently still has to be burned in by the server, because Jellyfin doesn't hand those tracks out in a usable form yet. **Jellyfin Server 12.0** changes that, and the app is already prepared for it — once your server is on 12.0, those tracks will render on the TV as well.
-
-Burn-in means the server has to re-encode the whole video just to draw the subtitle onto it, which costs a lot of server CPU and drops you out of Direct Play. So the less of it, the better.
-
----
-
-### How do I install the app?
-
-You can download the app directly as an `.ipk` file from the Releases page and load it onto your TV. You can do this via the command line or, if you prefer a graphical interface, by using the **WebOS Dev Manager**.
-
-There are plenty of tutorials online on how to activate Developer Mode on your TV, or you can simply ask any AI to explain it to you step-by-step. To ensure the app continues to work after 50 hours, you should download and activate the **"Auto Dev Token Refresh"** app (available via Homebrew or the WebOS Dev Manager) to automatically reset this time restriction.
-
----
-
-### Do I need to root my TV for this?
-
-No. The app works perfectly fine with the standard WebOS firmware, which can be updated without any issues.
-
-In fact, I highly recommend keeping your WebOS firmware up to date, as this also updates the underlying Chromium browser engine, which makes the app run even better.
-
----
-
-### Why yet another app for WebOS?
-
-There are already good apps out there, like MoonFin, Litefin, or Breezyfin, and perhaps even others. However, I wanted to build my own app that covers our specific personal needs. This includes features like Shared Profiles, saving passwords, changing profile pictures directly on the TV, and more.
-
-I also found it exciting to dive into TV hardware and see how much performance I could squeeze out of it. That is exactly why I chose Svelte 5: its Runes system is extremely efficient, which is clearly noticeable in the latest version of the app.
-
-The other apps work perfectly fine, too. As is so often the case, it ultimately comes down to personal taste and what kind of user experience you prefer.
-
----
-
-### How does the Watchlist feature work?
-
-At its core, the Watchlist is just a standard playlist that appears under the name "Watchlist" (or translated into your selected app language). When you add a title to your watchlist, it simply gets collected in this playlist. You can think of it as a big pot where everything is gathered without having to constantly create custom playlists. As an opt-out feature, your latest watchlist entries are also displayed as a dedicated row on the dashboard.
-
-Titles you have already watched will remain in the playlist itself, but they automatically disappear from the Watchlist row on your dashboard. You can rename the playlist at any time, which simply turns it into a regular playlist. If you then add a new title to your watchlist, a fresh "Watchlist" playlist will automatically be created.
-
-Why use a playlist instead of a custom solution? It's simple. This way, you can easily add a title to the Watchlist playlist from your phone, your computer, or any other official Jellyfin app, and it will immediately show up in your Watchlist on your WebOS device using OcenFin.
+Found a bug or something behaving oddly? Open an [issue](https://github.com/seluce/OcenFin/issues). Since I develop on a single TV model, reports from other devices are genuinely useful.
