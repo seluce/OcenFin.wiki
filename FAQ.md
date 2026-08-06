@@ -38,9 +38,9 @@ I don't want to rush to version 10.0 in a short time and set false expectations.
 
 ### Which TVs will be supported long-term?
 
-Currently, the app works well on WebOS 25, meaning TVs from 2023 onwards can use it. 
+OcenFin targets **WebOS 25**. In practice that means TVs from **2024 onwards**: thanks to LG's webOS Re:New program, 2024 devices (like my LG B4) receive several WebOS updates over the next few years, and 2025 models ship with it already.
 
-Long-term, TVs from 2024 and newer are the safest bet. Thanks to LG's webOS Re:New program, devices from 2024 (like my LG B4) will receive several WebOS updates over the next few years. Since I develop and test directly on this TV, I can maintain the app and keep it running smoothly for a long time.
+Since I develop and test directly on that hardware, I can maintain the app and keep it running smoothly for a long time. Anything below WebOS 25 is out of scope — see the next question.
 
 ---
 
@@ -61,6 +61,25 @@ If I did that, I would basically just be building a clone of an existing app, wh
 I try to design OcenFin exactly the way I need it for my own daily use. My goal was never to offer hundreds of toggles and options, but to focus on the core experience. The features that are there should just work intuitively, without the user having to dig through 10 settings first.
 
 I will not be supporting Live TV or music for the time being, as my ability to properly test them myself is limited. For music, I highly recommend Navidrome anyway, which handles it exceptionally well.
+
+---
+
+### Why is there no playback speed control?
+
+Because it doesn't work on this platform. Any playback rate other than 1.0× makes WebOS drop the audio entirely — not quieter, not pitch-shifted, just gone. It was implemented at one point, tested on the TV, and removed again.
+
+This is a general rule for the project: I would rather leave a feature out than ship one that half-works and leaves you wondering whether your TV is broken.
+
+---
+
+### Why are some of my subtitles burned into the picture?
+
+It depends on the subtitle type. Text-based subtitles (SRT, VTT, ASS/SSA) are always rendered by the app itself. Image-based ones are the tricky case:
+
+- **PGS** (typical for Blu-ray rips) is rendered directly on the TV, so the video stream stays untouched.
+- **VobSub/DVD** currently still has to be burned in by the server, because Jellyfin doesn't hand those tracks out in a usable form yet. **Jellyfin Server 12.0** changes that, and the app is already prepared for it — once your server is on 12.0, those tracks will render on the TV as well.
+
+Burn-in means the server has to re-encode the whole video just to draw the subtitle onto it, which costs a lot of server CPU and drops you out of Direct Play. So the less of it, the better.
 
 ---
 
@@ -88,9 +107,11 @@ I also found it exciting to dive into TV hardware and see how much performance I
 
 The other apps work perfectly fine, too. As is so often the case, it ultimately comes down to personal taste and what kind of user experience you prefer.
 
+---
+
 ### How does the Watchlist feature work?
 
-At its core, the Watchlist is just a standard playlist that appears under the name "Watchlist" (or translated into your selected app language). When you add a title to your watchlist, it simply gets collected in this playlist. You can think of it as a big pot where everything is gathered without having to constantly create custom playlists. As an opt-out feature, your latest watchlist entries are also displayed as a dedicated row on the dashboard. 
+At its core, the Watchlist is just a standard playlist that appears under the name "Watchlist" (or translated into your selected app language). When you add a title to your watchlist, it simply gets collected in this playlist. You can think of it as a big pot where everything is gathered without having to constantly create custom playlists. As an opt-out feature, your latest watchlist entries are also displayed as a dedicated row on the dashboard.
 
 Titles you have already watched will remain in the playlist itself, but they automatically disappear from the Watchlist row on your dashboard. You can rename the playlist at any time, which simply turns it into a regular playlist. If you then add a new title to your watchlist, a fresh "Watchlist" playlist will automatically be created.
 
