@@ -127,3 +127,11 @@ At its core, the Watchlist is just a standard playlist that appears under the na
 Titles you have already watched will remain in the playlist itself, but they automatically disappear from the Watchlist row on your dashboard. You can rename the playlist at any time, which simply turns it into a regular playlist. If you then add a new title to your watchlist, a fresh "Watchlist" playlist will automatically be created.
 
 Why use a playlist instead of a custom solution? It's simple. This way, you can easily add a title to the Watchlist playlist from your phone, your computer, or any other official Jellyfin app, and it will immediately show up in your Watchlist on your WebOS device using OcenFin.
+
+---
+
+### How does the theme music on the details page work?
+
+It's an opt-in feature under **Settings → Playback**: when enabled, opening a title's details page softly fades in its theme song, and you can limit it to movies, to shows, or keep it for both, plus set the volume. Browsing within one show — say from the series page into an episode — keeps the theme playing seamlessly instead of restarting it on every page.
+
+The important prerequisite: **your library needs theme songs.** Jellyfin looks for a `theme.mp3` next to the media; plugins like Themerr can fetch them automatically. After adding them, run a library scan — until the server reports a theme for a title, OcenFin deliberately stays silent rather than showing an error. Starting playback, leaving the page, or the screensaver kicking in all fade the music out on their own.
