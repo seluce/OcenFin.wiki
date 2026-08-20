@@ -83,6 +83,17 @@ Burn-in means the server has to re-encode the whole video just to draw the subti
 
 ---
 
+### Are there hidden remote shortcuts?
+
+A few, in the player:
+
+- **Number keys 0–9** jump straight to that tenth of the runtime — 5 takes you to the middle, 0 back to the start, just like on YouTube. On the Magic Remote the numbers live behind the 123 button.
+- **Channel up/down** zaps through a series (or a playlist queue) like TV channels: up starts the next episode, down the previous one.
+
+Everything else is reachable through the visible controls, so nothing important hides behind a key combination.
+
+---
+
 ### How do I install the app?
 
 You can download the app directly as an `.ipk` file from the Releases page and load it onto your TV. You can do this via the command line or, if you prefer a graphical interface, by using the **WebOS Dev Manager**.
