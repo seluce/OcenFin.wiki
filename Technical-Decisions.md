@@ -26,7 +26,7 @@ While WebOS can handle many video streams natively, sometimes it needs a little 
 I also tweaked the buffer settings specifically for TVs: about a minute of forward buffer, and a deliberately short 30-second back buffer. Keeping the rear buffer small is the important part — it stops memory from creeping up over the course of a long movie, which is exactly where a TV runs out of headroom.
 
 ### `libbitsub`
-For rendering image-based subtitles like **PGS** and **VobSub**, I rely on `libbitsub` (version 1.11.0 or newer).
+For rendering image-based subtitles like **PGS** and **VobSub**, I rely on `libbitsub` (currently the 1.12 line; 1.11.0 is the hard minimum).
 
 PGS subtitles already work today: the TV decodes and draws them itself, so the server doesn't have to burn them into the picture and re-encode the entire video just to show a subtitle. VobSub/DVD subtitles will follow with **Jellyfin Server 12.0**, which finally delivers those tracks in a usable form. The app is ready for it; the server side isn't there yet.
 
@@ -37,6 +37,8 @@ WebOS is also strict about memory and WebAssembly, so OcenFin fully destroys the
 The biggest win came from prefetching. Measured on my own TV, loading a PGS track with 4668 cues took a full second — and 844 ms of that was the server extracting the track on demand, for a mere 44 KB. The server re-extracts on every single request and marks the response as non-cacheable, so there was nothing to be gained from the browser cache. OcenFin now fetches the track in the background the moment you land on its entry in the subtitle menu, keeps the bytes in memory, and hands them straight to the renderer when you press OK. **Switching a graphic subtitle track went from roughly one second to under 100 ms.**
 
 If a track runs slightly out of sync, the offset control in the player shifts it in 0.5-second steps — since version 2026.8.5 for graphic subtitles too, applied natively inside the renderer so nothing has to be decoded twice.
+
+One newer libbitsub feature is deliberately switched off: 1.12 added a frame-accurate sync mode driven by `requestVideoFrameCallback` — the very API that is broken on WebOS (see the assjs section below). The library only checks whether the function *exists*, not whether it ever fires, so on a TV the subtitles would freeze on the first frame. OcenFin pins the mode off and keeps the classic animation-frame loop, which is more than precise enough for cues that stay on screen for seconds.
 
 ### `assjs`
 Handling ASS subtitles (often used in anime and fansubs) was a big decision. The once popular library `libjass` has been abandoned for a long time and sees no further development. Today, other apps try to extract the original fonts from the video file and render them using heavy WebAssembly engines (like `JASSUB`).
