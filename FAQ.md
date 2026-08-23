@@ -90,7 +90,42 @@ A few, in the player:
 - **Number keys 0–9** jump straight to that tenth of the runtime — 5 takes you to the middle, 0 back to the start, just like on YouTube. On the Magic Remote the numbers live behind the 123 button.
 - **Channel up/down** zaps through a series (or a playlist queue) like TV channels: up starts the next episode, down the previous one.
 
+Both of these live under **Settings → Remote** and can be switched off there. The channel rocker in particular is the easiest key to hit by accident, so if it keeps yanking you into the next episode, that is where you turn it off.
+
+The same page is where the **four colour buttons** get their job. They start out unassigned, and each one can be pointed at a single action: previous/next chapter, subtitles on/off, the subtitle or audio menu, previous/next episode, or play/pause. Subtitles on/off remembers the track you had running, so switching them back on gives you the same one rather than a menu.
+
+That list is deliberately short, and the colour buttons only do anything during playback. Remapping arbitrary keys is not planned: the D-pad, the number keys and the channel rocker already carry fixed meanings in the player, and letting those be reassigned would mostly produce remotes that no longer work the way they look.
+
 Everything else is reachable through the visible controls, so nothing important hides behind a key combination.
+
+---
+
+### The app says HTTP — can I use my self-signed certificate?
+
+Short answer: not on the TV, and that is not something OcenFin can change.
+
+When you enter just an address like `192.168.1.100:8096`, the app now tries **HTTPS first** and only
+falls back to plain HTTP if nothing answers there. Servers reached over HTTP are marked with a small
+amber **HTTP** badge in the server list and in the settings, because on that connection your password
+and your access token travel the network in the clear.
+
+If your server uses a **self-signed certificate**, or the certificate is issued for a hostname while
+you connect by IP address, the HTTPS attempt fails and you land on HTTP. There is deliberately no
+"accept this certificate anyway" checkbox, because a web app genuinely cannot offer one: JavaScript
+has no way to switch off certificate checking. On a desktop browser you get a warning page you can
+click through; the TV app has no such page, and even if the metadata request somehow succeeded, the
+video player would check the certificate again and refuse.
+
+A checkbox would therefore tick, change nothing, and leave you hunting for the problem in the wrong
+place. Three real options instead:
+
+- **A proper certificate**, e.g. Let's Encrypt via a DNS challenge. This works even for a server that
+  is only reachable inside your home network, as long as you own a domain — the certificate is issued
+  through DNS, so the server never has to be publicly reachable.
+- **A reverse proxy** in front of Jellyfin that holds a valid certificate.
+- **Stay on HTTP** if your network is trustworthy. In a home LAN that is a perfectly reasonable
+  decision — the badge is a reminder, not an accusation. It matters much more on a shared or public
+  network, and for a server exposed to the internet it should not be an option.
 
 ---
 
