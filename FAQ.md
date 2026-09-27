@@ -44,6 +44,24 @@ Since I develop and test directly on that hardware, I can maintain the app and k
 
 ---
 
+### Which Jellyfin server do I need?
+
+**Jellyfin Server 12.0 or newer.** OcenFin follows the current Jellyfin API and relies on things only 12 delivers, such as DVD subtitles the TV can draw itself. Keeping extra code alive for older servers would mean carrying a second set of workarounds that I can no longer test.
+
+If your server is older, stay on **OcenFin 2026.09.22** — the last release that works with Jellyfin 10.10 and 10.11 — until you update the server.
+
+---
+
+### Why does a profile without a password still ask for one?
+
+Since Jellyfin 12 the server no longer tells apps which profiles have a password. So OcenFin can't know in advance, and it shows the password prompt for every profile that isn't signed in yet. For a profile without a password, just press **OK** with the field left empty.
+
+Why doesn't the app simply try an empty password on its own? Because every failed sign-in counts against the account, and after a few failed attempts (three by default) Jellyfin **disables the account** until an administrator unlocks it. Trying silently could lock out anyone who does have a password. So the app only signs in with what you confirm.
+
+To skip the prompt entirely, sign in once and switch on **Settings → Profile & Security → Save password for fast user switching**. That works for profiles without a password too: the app then remembers the sign-in, and neither the profile selection nor watch together asks again.
+
+---
+
 ### Why is there no "Legacy" version anymore?
 
 Through various tests, it became clear that backward compatibility is not that simple. Every older WebOS version behaves differently. While there are WebOS simulators available, they don't allow me to reliably test the actual speed or confirm if the app truly works as intended on real hardware.
@@ -77,9 +95,19 @@ This is a general rule for the project: I would rather leave a feature out than 
 It depends on the subtitle type. Text-based subtitles (SRT, VTT, ASS/SSA) are always rendered by the app itself. Image-based ones are the tricky case:
 
 - **PGS** (typical for Blu-ray rips) is rendered directly on the TV, so the video stream stays untouched.
-- **VobSub/DVD** currently still has to be burned in by the server, because Jellyfin doesn't hand those tracks out in a usable form yet. **Jellyfin Server 12.0** changes that, and the app is already prepared for it — once your server is on 12.0, those tracks will render on the TV as well.
+- **VobSub/DVD** is rendered on the TV as well — Jellyfin 12 hands those tracks out in a usable form.
 
 Burn-in means the server has to re-encode the whole video just to draw the subtitle onto it, which costs a lot of server CPU and drops you out of Direct Play. So the less of it, the better.
+
+---
+
+### Can the app always pick the original audio track?
+
+Yes, with Jellyfin Server 12 or newer, and it is set on the server rather than in the app. In your Jellyfin profile (web or phone app → Settings → Playback), set the preferred audio language to **Original language** and switch off **Play default audio track regardless of language**. Otherwise the track marked as default inside the file still wins. In OcenFin, leave the audio language on **Server Default**.
+
+That then applies everywhere: on the details page, in Continue watching, when the next episode starts on its own, and from the Watchlist. Episodes follow the original language of their series. A track you picked for a series and the app remembered still comes first.
+
+The original language comes with the title's metadata. Titles added before your server moved to version 12 may not have it until their metadata is refreshed.
 
 ---
 
