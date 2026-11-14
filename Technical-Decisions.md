@@ -26,42 +26,40 @@ While WebOS can handle many video streams natively, sometimes it needs a little 
 I also tweaked the buffer settings specifically for TVs: about a minute of forward buffer, and a deliberately short 30-second back buffer. Keeping the rear buffer small is the important part — it stops memory from creeping up over the course of a long movie, which is exactly where a TV runs out of headroom.
 
 ### `libbitsub`
-For rendering image-based subtitles like **PGS** and **VobSub**, I rely on `libbitsub` (currently the 1.12 line; 1.11.0 is the hard minimum).
+For rendering image-based subtitles like **PGS** and **VobSub**, I rely on `libbitsub` (currently the 1.13 line; 1.11.0 is the hard minimum).
 
-PGS subtitles already work today: the TV decodes and draws them itself, so the server doesn't have to burn them into the picture and re-encode the entire video just to show a subtitle. VobSub/DVD subtitles will follow with **Jellyfin Server 12.0**, which finally delivers those tracks in a usable form. The app is ready for it; the server side isn't there yet.
+PGS and VobSub/DVD subtitles are decoded and drawn by the TV itself, so the server doesn't have to burn them into the picture and re-encode the entire video just to show a subtitle. VobSub needs **Jellyfin Server 12.2**: 12.0 introduced the format the TV can read, but only 12.2 actually serves it — which is also why 12.2 is the minimum OcenFin supports. OcenFin itself had a matching mistake — it told the subtitle library the wrong file type — which is fixed at the same time.
 
 The 1.11.0 minimum isn't arbitrary. Up to 1.10.2 the parsing worker never actually started — its bundled WASM glue instantiated the module with the wrong imports, and the resulting error was swallowed. The library then quietly decoded every subtitle cue on the main thread instead, which is exactly what made the interface stutter on the TV. I tracked it down and reported it upstream ([altqx/libbitsub#4](https://github.com/altqx/libbitsub/issues/4)). Because the fallback is silent, an older version doesn't look broken — it just feels slow.
 
 WebOS is also strict about memory and WebAssembly, so OcenFin fully destroys the old renderer before creating a new one: only ever one decoder is alive. The parse worker itself is shared and stays up for the whole session, so every switch after the first one starts warm.
 
-The biggest win came from prefetching. Measured on my own TV, loading a PGS track with 4668 cues took a full second — and 844 ms of that was the server extracting the track on demand, for a mere 44 KB. The server re-extracts on every single request and marks the response as non-cacheable, so there was nothing to be gained from the browser cache. OcenFin now fetches the track in the background the moment you land on its entry in the subtitle menu, keeps the bytes in memory, and hands them straight to the renderer when you press OK. **Switching a graphic subtitle track went from roughly one second to under 100 ms.**
+The biggest win came from prefetching. Measured on my own TV, loading a PGS track with 4668 cues took a full second — and 844 ms of that was the server extracting the track on demand, for a mere 44 KB. The server re-extracts on every single request and marks the response as non-cacheable, so there was nothing to be gained from the browser cache. OcenFin now fetches the track in the background the moment you land on its entry in the subtitle menu, keeps the bytes in memory, and hands them straight to the renderer when you press OK. **Switching a graphic subtitle track went from roughly one second to under 100 ms.** Since Jellyfin 12.2 the server hands these tracks out straight from its cache instead of extracting them again, so this trick may no longer be needed — it stays until I have checked that on the TV.
 
 If a track runs slightly out of sync, the offset control in the player shifts it in 0.5-second steps — since version 2026.8.5 for graphic subtitles too, applied natively inside the renderer so nothing has to be decoded twice.
 
-One newer libbitsub feature is deliberately switched off: 1.12 added a frame-accurate sync mode driven by `requestVideoFrameCallback` — the very API that is broken on WebOS (see the assjs section below). The library only checks whether the function *exists*, not whether it ever fires, so on a TV the subtitles would freeze on the first frame. OcenFin pins the mode off and keeps the classic animation-frame loop, which is more than precise enough for cues that stay on screen for seconds.
+One newer libbitsub feature is deliberately switched off: 1.12 added a frame-accurate sync mode driven by `requestVideoFrameCallback` — the very API that is broken on WebOS (see the libass section below). Up to 1.12 the library only checked whether the function *exists*, not whether it ever fires, so on a TV the subtitles froze on the first frame. Since 1.13 it notices the silence and falls back by itself, but only after about a second — at every start and every track switch. OcenFin pins the mode off and keeps the classic animation-frame loop, which is more than precise enough for cues that stay on screen for seconds.
 
-### `assjs`
-Handling ASS subtitles (often used in anime and fansubs) was a big decision. The once popular library `libjass` has been abandoned for a long time and sees no further development. Today, other apps try to extract the original fonts from the video file and render them using heavy WebAssembly engines (like `JASSUB`).
+### `JASSUB` (libass)
+Handling ASS subtitles (common in anime and fansubs, but in plenty of ordinary series too) was a big decision. The reference for drawing them is libass, the same library VLC and mpv use, and JASSUB brings it to the browser as WebAssembly. It runs in the background and draws onto its own layer above the picture, so positions, karaoke, blur, clipping and drawings come out exactly as the subtitle's author made them, while the interface stays responsive.
 
-However, this hits a hard technical wall on Smart TVs: JASSUB attempts to read the video pixels directly to determine color spaces. Since the video streams from a cross-origin Jellyfin server, the strict WebOS browser blocks this with a `SecurityError` (Tainted VideoFrame) — unconditionally, with no option to switch it off. Working around it would mean rebuilding the whole thing in a manual canvas mode with heavy JavaScript loops, which would destroy the TV's performance for no real gain.
+It took two attempts. The first time, JASSUB stayed blank on the TV, and a warning about reading "tainted" video pixels looked like the culprit. It wasn't — JASSUB just notes that warning and carries on. The real cause was a WebOS quirk: the `requestVideoFrameCallback` API reports itself as available, but never actually calls back, and JASSUB draws only when it does. That's LG's media integration, not Chromium; the same code works fine on a desktop browser. OcenFin replaces the function with a small `requestAnimationFrame`-based stand-in, but only on WebOS, and with it libass runs smoothly on my B4. Until then OcenFin used `assjs`, a lightweight renderer that builds subtitles out of ordinary page elements. It served well, but it couldn't reproduce everything.
 
-Instead, I use `assjs` as a modern, lightweight alternative. It doesn't push or read video pixels. It simply reads the subtitle commands and builds the layout directly using the TV's native browser engine.
+Fonts work the way the subtitle intends: libass uses the fonts that come inside the video file, the very ones the subtitle was made with. When a file brings none, it falls back to Liberation Sans, which has the same proportions as Arial, the font most subtitles ask for. Liberation Sans covers Latin, Greek, Cyrillic and Hebrew; for subtitles in Arabic, Thai, Chinese, Japanese or Korean without fonts in the file, OcenFin shows them as plain text instead, through the TV's own fonts, rather than as empty boxes. The fonts OcenFin bundles itself (Arimo, Noto Sans and Tinos) are for the interface and the look of plain text subtitles.
 
-One WebOS quirk is worth knowing about: the `requestVideoFrameCallback` API reports itself as available, but never actually calls back. That's LG's media integration, not Chromium — the same code works fine on a desktop browser. Since `assjs` drives its render loop with that API, ASS subtitles would simply freeze on whatever line was on screen when playback started. OcenFin replaces the function with a small `requestAnimationFrame`-based stand-in, but only on WebOS; on desktop the real, frame-accurate API stays untouched.
-
-To make sure the subtitles still look as intended, I bundled highly compressed `WOFF2` versions of the most common PC fonts into the app. They are registered under the original Windows names, so `assjs` picks them up automatically without anything in the ASS script having to change.
-
-| Original ASS Font | OcenFin (WOFF2) | Match |
-| :--- | :--- | :--- |
-| Arial | **Arimo** | metrically compatible |
-| Times New Roman | **Tinos** | metrically compatible |
-| Courier New | **Cousine** | metrically compatible |
-| Tahoma | **Noto Sans** | visually similar only |
-| Verdana | **Noto Sans** | visually similar only |
-| Trebuchet MS | **Noto Sans** | visually similar only |
-| Others | **Fallback** | system font |
-
-For the first three there are proper metric clones, so the layout matches character for character. For Tahoma, Verdana and Trebuchet MS no such clones exist — those three share one neutral sans instead. Not metrically exact, but for dialogue and signs it holds up well, and reusing the same files for all three names costs no extra storage. If a subtitle uses a completely exotic custom font, the TV simply falls back to its default. This saves the server from extracting fonts and keeps playback smooth.
+The engine is only loaded the first time an ASS subtitle is shown, and switching between the ASS tracks of a file is instant. The offset control in the player shifts ASS subtitles just like all the others.
 
 ### `uqr`
 A tiny library I use to render QR codes (to copy log files or to share). It creates crisp SVG graphics instead of pixelated images and has zero external dependencies, helping to keep the overall app size small.
+
+All of these are open source. The README lists each component together with its license.
+
+---
+
+## Why there is no version for older TVs
+
+OcenFin is built for webOS 25, the system on LG TVs from 2024 onwards. I have been asked about older models more than once, and I did take a serious look at it.
+
+Older TVs run a much older browser engine. The modern styling the app is built on is simply not understood there, so large parts of the interface would be missing or broken. Making it work would mean maintaining a second version of the app with its own layout workarounds, and every future change would have to be right on two very different systems — one of which I could not even test, because I don't own such a TV.
+
+I would rather have one app that runs really well than two that both run so-so. If you have an older LG TV, a Google TV or Android TV box with one of the Jellyfin apps is the better way to go.
