@@ -20,11 +20,11 @@ With Svelte, there is no heavy runtime framework shipped to the TV. During the b
 
 ---
 
-### If it is so lightweight, why is the app still 1.6MB in size?
+### If it is so lightweight, why is the app still 2.5MB in size?
 
-That is a good and valid question. The actual usable app is only about 400KB, making it extremely lightweight. The app would technically work perfectly fine with just those 400KB, but then we wouldn't have the original ASS layout for subtitles.
+That is a good and valid question. The actual usable app is only about 400KB, making it extremely lightweight. The rest is two things the app could live without, but worse.
 
-The bulk of the app's size comes from the bundled fonts, which are already highly compressed (WOFF2). These fonts are necessary for rendering ASS subtitles, customizing subtitle appearances, and styling the general user interface. The Svelte app itself is very compact; it is only dependencies like these fonts that increase the total file size.
+The larger one is libass, the engine that draws ASS subtitles exactly as they were made. It is only loaded the first time such a subtitle is shown. The other is a set of highly compressed fonts (WOFF2) for the interface and the look of plain text subtitles. The Svelte app itself is very compact; it is only these two that increase the total file size.
 
 ---
 
@@ -46,9 +46,9 @@ Since I develop and test directly on that hardware, I can maintain the app and k
 
 ### Which Jellyfin server do I need?
 
-**Jellyfin Server 12.0 or newer.** OcenFin follows the current Jellyfin API and relies on things only 12 delivers, such as DVD subtitles the TV can draw itself. Keeping extra code alive for older servers would mean carrying a second set of workarounds that I can no longer test.
+**Jellyfin Server 12.2 or newer.** OcenFin follows the current Jellyfin API and relies on things only 12 delivers, and 12.2 is the first release that hands out DVD subtitles the TV can draw itself. Keeping extra code alive for older servers would mean carrying a second set of workarounds that I can no longer test.
 
-If your server is older, stay on **OcenFin 2026.09.22** — the last release that works with Jellyfin 10.10 and 10.11 — until you update the server.
+On 12.0 or 12.1 OcenFin runs, but DVD subtitles stay empty until you update. If your server is older than 12.0, stay on **OcenFin 2026.09.22** — the last release that works with Jellyfin 10.10 and 10.11 — until you update the server.
 
 ---
 
@@ -78,7 +78,7 @@ If I did that, I would basically just be building a clone of an existing app, wh
 
 I try to design OcenFin exactly the way I need it for my own daily use. My goal was never to offer hundreds of toggles and options, but to focus on the core experience. The features that are there should just work intuitively, without the user having to dig through 10 settings first.
 
-I will not be supporting Live TV or music for the time being, as my ability to properly test them myself is limited. For music, I highly recommend Navidrome anyway, which handles it exceptionally well.
+I will not be supporting Live TV or music for the time being, as my ability to properly test them myself is limited. For music, I highly recommend Navidrome anyway, which handles it exceptionally well. Libraries of other kinds — books, or home videos and photos — do not appear in OcenFin either, since there is nothing in them the app can play.
 
 ---
 
@@ -95,7 +95,7 @@ This is a general rule for the project: I would rather leave a feature out than 
 It depends on the subtitle type. Text-based subtitles (SRT, VTT, ASS/SSA) are always rendered by the app itself. Image-based ones are the tricky case:
 
 - **PGS** (typical for Blu-ray rips) is rendered directly on the TV, so the video stream stays untouched.
-- **VobSub/DVD** is rendered on the TV as well — Jellyfin 12 hands those tracks out in a usable form.
+- **VobSub/DVD** is rendered on the TV as well — Jellyfin 12.2 hands those tracks out in a usable form.
 
 Burn-in means the server has to re-encode the whole video just to draw the subtitle onto it, which costs a lot of server CPU and drops you out of Direct Play. So the less of it, the better.
 
