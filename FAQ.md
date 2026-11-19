@@ -58,7 +58,7 @@ Since Jellyfin 12 the server no longer tells apps which profiles have a password
 
 Why doesn't the app simply try an empty password on its own? Because every failed sign-in counts against the account, and after a few failed attempts (three by default) Jellyfin **disables the account** until an administrator unlocks it. Trying silently could lock out anyone who does have a password. So the app only signs in with what you confirm.
 
-To skip the prompt entirely, sign in once and switch on **Settings → Profile & Security → Save password for fast user switching**. That works for profiles without a password too: the app then remembers the sign-in, and neither the profile selection nor watch together asks again.
+To skip the prompt entirely, sign in once and switch on **Settings → Profile & Account → Save password for fast user switching**. That works for profiles without a password too: the app then remembers the sign-in, and neither the profile selection nor watch together asks again.
 
 ---
 
@@ -195,6 +195,16 @@ Why use a playlist instead of a custom solution? It's simple. This way, you can 
 
 ### How does the theme music on the details page work?
 
-It's an opt-in feature under **Settings → Playback**: when enabled, opening a title's details page softly fades in its theme song, and you can limit it to movies, to shows, or keep it for both, plus set the volume. Browsing within one show — say from the series page into an episode — keeps the theme playing seamlessly instead of restarting it on every page.
+It's an opt-in feature under **Settings → Content → Details**: when enabled, opening a title's details page softly fades in its theme song, and you can limit it to movies, to shows, or keep it for both, plus set the volume. Browsing within one show — say from the series page into an episode — keeps the theme playing seamlessly instead of restarting it on every page.
 
 The important prerequisite: **your library needs theme songs.** Jellyfin looks for a `theme.mp3` next to the media; plugins like Themerr can fetch them automatically. After adding them, run a library scan — until the server reports a theme for a title, OcenFin deliberately stays silent rather than showing an error. Starting playback, leaving the page, or the screensaver kicking in all fade the music out on their own.
+
+---
+
+### What is the info preview in the library?
+
+Resting on a film, series or collection in the library for two seconds opens a small box next to the poster: year, runtime or number of seasons, age rating, ratings, genres and a few lines of the plot. The rest of the screen dims slightly, the poster you are on stays bright. That way you can see what a title is about without opening its details page every time.
+
+It is on by default, because the library is where you decide what to watch, and that is exactly when rating and plot matter. It still stays out of the way: while you move through the posters nothing shows up, only when you stop for two seconds. If you would rather not have it, switch it off under **Settings → Content → Library**.
+
+Once the box is open, you can read your way through a row: a single press of an arrow key moves on to the next title and the box comes along right away, without waiting again. Holding a key or pressing it quickly closes the box, because then you are scrolling rather than reading; when you stop, it comes back after two seconds. Back closes only the box and leaves you where you are, OK opens the title as usual. With the Magic Remote, let the pointer rest on a poster.
